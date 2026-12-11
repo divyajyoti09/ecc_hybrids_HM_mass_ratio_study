@@ -1,18 +1,52 @@
-These are the various python scripts used to compute the match
+## Python Scripts for Match Computation
 
-1)  [match_code.py](https://github.com/divyajyoti09/ecc_hybrids_HM_mass_ratio_study/blob/main/scripts/match_code/hybrid_match.py)
+The following Python scripts are used to compute the waveform match between the hybrid waveform and the chosen waveform model.
 
-   """
-hybrid_match.py
+### 1. `hybrid_match.py`
 
-Import and call:
-    from hybrid_match import get_match
+[View `hybrid_match.py`](https://github.com/divyajyoti09/ecc_hybrids_HM_mass_ratio_study/blob/main/scripts/match_code/hybrid_match.py)
 
-    mismatch, idx, phase = get_match(code="0069", M=70.0, iota=0.5, DL=1000.0,
-                                     approximant="IMRPhenomXP")
-    mismatch, idx, phase = get_match(code="0069", M=70.0, iota=0.5, DL=1000.0,
-                                     approximant="teobresums", ecc=0.1)
+This script provides the `get_match()` function to compute the match (and corresponding mismatch) between the hybrid waveform and a selected waveform approximant.
 
-Returns (1 - match, idx, phase).
-Pass return_waveforms=True to additionally get (hp_hybrid, hp_model).
-"""
+**Usage:**
+
+```python
+from hybrid_match import get_match
+
+# Using IMRPhenomXP
+mismatch, idx, phase = get_match(
+    code="0069",
+    M=70.0,
+    iota=0.5,
+    DL=1000.0,
+    approximant="IMRPhenomXP"
+)
+
+# Using TEOBResumS with non-zero eccentricity
+mismatch, idx, phase = get_match(
+    code="0069",
+    M=70.0,
+    iota=0.5,
+    DL=1000.0,
+    approximant="teobresums",
+    ecc=0.1
+)
+```
+
+**Returns:**
+- `mismatch`: The waveform mismatch, calculated as \(1-\text{match}\).
+- `idx`: The index corresponding to the best match.
+- `phase`: The phase associated with the best match.
+
+Set `return_waveforms=True` to additionally return the hybrid and model waveforms:
+
+```python
+mismatch, idx, phase, hp_hybrid, hp_model = get_match(
+    code="0069",
+    M=70.0,
+    iota=0.5,
+    DL=1000.0,
+    approximant="IMRPhenomXP",
+    return_waveforms=True
+)
+```
