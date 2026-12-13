@@ -139,8 +139,3 @@ Fixed settings used throughout: inclination `iota = 0` and distance `DL = 1` Mpc
 - [`teobresums`](https://bitbucket.org/eob_ihes/teobresums/) Python wrapper
 - `numpy`, `scipy`, `pandas`, `h5py`, `matplotlib`, `joblib`, `tqdm`
 - A LaTeX-style serif font (`cmr10`) for the plot styling, which ships with matplotlib
-
-## Notes
-
-- The mismatch is maximised over time and phase but **not** over sky position or polarisation. The model is compared with the hybrid's `h+` only.
-- Plots in the notebook use `coalign_waveforms` (flat PSD) for visual alignment. The quoted mismatch always comes from `get_match` (aLIGO PSD), so the overlay can look slightly different from the number in the panel title.
